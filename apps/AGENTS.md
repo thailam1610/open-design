@@ -4,10 +4,20 @@ Follow the root `AGENTS.md` first. This file only records module-level boundarie
 
 ## Active apps
 
+### Local-first stack
+
 - `apps/web`: Next.js 16 App Router + React 18 web runtime. Entrypoints live in `apps/web/app/`; the main client shell is `apps/web/src/App.tsx`. During local `tools-dev` web runs, `apps/web/next.config.ts` rewrites `/api/*`, `/artifacts/*`, and `/frames/*` to `OD_PORT`.
 - `apps/daemon`: Express + SQLite local daemon and `od` bin. It owns REST/SSE APIs, agent CLI spawning, skills, design systems, artifact persistence, static serving, and local data under `.od/`.
 - `apps/desktop`: Electron shell. Desktop does not guess the web port; it reads runtime status through sidecar IPC and opens the reported web URL.
 - `apps/packaged`: Thin packaged Electron runtime entry. It starts packaged daemon/web sidecars, registers the `od://` entry protocol, and delegates desktop host behavior to `apps/desktop`.
+
+### Cloud stack (multi-tenant fork; see `docs/cloud-architecture.md`)
+
+- `apps/cloud-web`: Multi-tenant Next.js 16 app deployed to Vercel. Generic OIDC SSO via Auth.js v5, Drizzle on Neon Postgres, R2/S3 object storage. **Do not share code with `apps/web` directly** — port it explicitly under `apps/cloud-web/app/` if needed.
+- `apps/cloud-gateway`: Long-running Node WebSocket service that brokers jobs between the cloud and self-hosted runners. Deployed to Fly.io/Railway/Render (cannot run on Vercel serverless).
+- `apps/cloud-runner`: The `od-runner` CLI. Users install it on their own laptop/VPS; it pairs with a workspace and spawns local agent CLIs. Replaces `apps/daemon` for cloud-mode workspaces.
+
+Cloud apps must not import from the local-first stack and vice-versa. The shared boundary is `packages/cloud-contracts` (types) and `packages/cloud-db` (schema).
 
 ## Daemon layout
 

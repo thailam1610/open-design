@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm install && pnpm --filter @open-design/cloud-web... build",
+  "installCommand": "pnpm install",
+  "outputDirectory": "apps/cloud-web/.next",
+  "framework": "nextjs"
+}

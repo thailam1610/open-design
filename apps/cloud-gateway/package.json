@@ -1,0 +1,31 @@
+{
+  "name": "@open-design/cloud-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WebSocket gateway that brokers jobs between Open Design Cloud and self-hosted runners.",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "@open-design/cloud-contracts": "workspace:0.1.0",
+    "@open-design/cloud-db": "workspace:0.1.0",
+    "drizzle-orm": "^0.36.4",
+    "jose": "^5.9.6",
+    "pino": "^9.5.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": "~24"
+  }
+}

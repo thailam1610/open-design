@@ -4,10 +4,19 @@ Follow the root `AGENTS.md` first. This file only records module-level boundarie
 
 ## Package responsibilities
 
+### Local-first stack
+
 - `packages/contracts`: web/daemon app contract layer. Keep it pure TypeScript; it must not depend on Next.js, Express, Node filesystem/process APIs, browser APIs, SQLite, daemon internals, or the sidecar control-plane protocol.
 - `packages/sidecar-proto`: Open Design sidecar business protocol. Owns app/mode/source constants, namespace validation, stamp descriptor/fields/flags, IPC message schema, status shapes, error semantics, and default product path constants.
 - `packages/sidecar`: generic sidecar runtime primitives. Includes bootstrap, IPC transport, path/runtime resolution, launch env, and JSON runtime file helpers; it must not hard-code Open Design app keys or IPC business messages.
 - `packages/platform`: generic OS process primitives. Includes stamp serialization, command parsing, and process matching/search; it must consume the `sidecar-proto` descriptor and must not hard-code `--od-stamp-*` details.
+
+### Cloud stack
+
+- `packages/cloud-contracts`: pure-TS HTTP DTOs, SSE event union, and the versioned runner WebSocket protocol shared by `apps/cloud-web`, `apps/cloud-gateway`, and `apps/cloud-runner`. Zero runtime dependencies.
+- `packages/cloud-db`: Drizzle schema, migrations, and the typed Postgres client. Both edge (HTTP driver) and Node (WS pool) variants. Owns row-level security policies under `drizzle/rls.sql`.
+
+Cloud packages may not depend on the local-first packages and vice-versa.
 
 ## Removed directories
 

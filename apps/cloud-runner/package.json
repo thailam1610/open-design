@@ -1,0 +1,33 @@
+{
+  "name": "@open-design/cloud-runner",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Self-hosted runner for Open Design Cloud. Pairs with the cloud over a WebSocket and runs local agent CLIs on your machine.",
+  "bin": {
+    "od-runner": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/cli.ts",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "@open-design/cloud-contracts": "workspace:0.1.0",
+    "pino": "^9.5.0",
+    "undici": "^6.21.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
